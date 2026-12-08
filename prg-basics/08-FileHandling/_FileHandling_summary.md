@@ -201,3 +201,40 @@ with open('it_company.csv') as f:
 5. `FileNotFoundError` to zwykle zły folder, nie zły kod.
 6. Regex: `findall` do wyciągania, `^...$` do walidacji.
 7. `try/except`, żeby program nie padał na błędach.
+
+---
+
+## Zadanie do samodzielnego napisania: Mini magazyn
+
+Napisz program `warehouse.py`, który zarządza plikiem `products.txt`
+(format każdej linii: `nazwa,cena`, tak jak w `test.py`).
+
+**Część 1: dopisywanie (`'a'`)**
+1. Napisz `add_product(file_name, name, price)`. Funkcja dopisuje produkt na końcu pliku.
+2. Dopisz 5 produktów, przynajmniej jeden z ceną z przecinkiem dziesiętnym, np. `19.99`.
+
+**Część 2: czytanie (`'r'`)**
+3. Napisz `read_products(file_name)`. Funkcja zwraca listę krotek `(nazwa, cena)`, a cenę zamienia na `float`.
+4. Wypisz produkty posortowane alfabetycznie.
+5. Wypisz sumę wszystkich cen i najdroższy produkt.
+
+**Część 3: filtrowanie (dwa pliki naraz)**
+6. Zapisz do `cheap.txt` tylko produkty tańsze niż 100. Użyj `'w'`, czytaj z jednego pliku i zapisuj do drugiego, jak we wzorcu z sekcji 2.
+
+**Część 4: błędy (`try/except`)**
+7. Zapytaj użytkownika (`input`) o nazwę pliku do wczytania. Jeśli plik nie istnieje, wypisz komunikat i zapytaj ponownie, aż poda poprawną nazwę.
+8. Obsłuż też linię z błędną ceną, np. `Mouse,abc`. Złap `ValueError`, pomiń taką linię i wypisz ostrzeżenie z numerem linii.
+
+**Część 5: regex**
+9. Dodawaj produkty tylko wtedy, gdy nazwa pasuje do `^[A-Z][a-z]+$` (jedno słowo z wielkiej litery), a cena do `^\d+(\.\d{1,2})?$`. Użyj `re.match`. Przy złym formacie wypisz błąd i nic nie zapisuj.
+
+**Część 6: CSV**
+10. Wczytaj `products.txt` przez `csv.reader` i zapisz wynik do `products.csv` przez `csv.writer`, z nagłówkiem `name,price` na początku.
+11. Wczytaj `products.csv` przez `csv.DictReader` i wypisz produkty w formie `Laptop costs 1200`.
+
+**Część 7: raport**
+12. Zapisz do `report_warehouse.txt` raport: liczba produktów, suma, średnia cena i lista produktów od najdroższego do najtańszego. Pamiętaj o `\n`.
+
+**Bonus:** menu w pętli (`1. Dodaj  2. Pokaż  3. Raport  4. Wyjdź`), żeby wszystko działało jako jeden program.
+
+Wskazówki: użyj `with`, `if __name__ == "__main__":` i odpalaj skrypt z folderu `08-FileHandling`.

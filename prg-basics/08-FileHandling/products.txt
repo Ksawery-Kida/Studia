@@ -1,0 +1,12 @@
+Laptop,1200
+Smartphone,800
+Tablet,500
+Laptop,1200
+Smartphone,800
+Tablet,500
+Laptop,1200
+Smartphone,800
+Tablet,500
+Laptop,1200
+Smartphone,800
+Tablet,500
